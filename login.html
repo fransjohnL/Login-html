@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basketball Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Basketball court background pattern */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 2px, transparent 2px),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 2px, transparent 2px);
+            background-size: 50px 50px;
+            animation: courtMove 20s linear infinite;
+        }
+
+        @keyframes courtMove {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(50px) translateY(50px); }
+        }
+
+        .left-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 60px;
+            z-index: 10;
+        }
+
+        .welcome-back-title {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            line-height: 1.1;
+        }
+
+        .jordan-quote {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            font-style: italic;
+            max-width: 500px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .quote-author {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .form-container {
+            position: relative;
+            width: 400px;
+            margin-right: 60px;
+            margin-top: 60px;
+            margin-bottom: 60px;
+            z-index: 10;
+        }
+        
+        .basketball-court {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .court-line {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        .center-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: courtPulse 4s ease-in-out infinite;
+        }
+
+        .center-circle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+
+        .three-point-left {
+            position: absolute;
+            left: 10%;
+            top: 20%;
+            width: 150px;
+            height: 300px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-right: none;
+            border-radius: 150px 0 0 150px;
+        }
+
+        .three-point-right {
+            position: absolute;
+            right: 10%;
+            top: 20%;
+            width: 150px;
+            height: 300px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-left: none;
+            border-radius: 0 150px 150px 0;
+        }
+
+        .free-throw-left {
+            position: absolute;
+            left: 15%;
+            top: 40%;
+            width: 80px;
+            height: 80px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+        .free-throw-right {
+            position: absolute;
+            right: 15%;
+            top: 40%;
+            width: 80px;
+            height: 80px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+
+ 
+        .court-boundary-top {
+            top: 10%;
+            left: 5%;
+            width: 90%;
+            height: 3px;
+        }
+
+        .court-boundary-bottom {
+            bottom: 10%;
+            left: 5%;
+            width: 90%;
+            height: 3px;
+        }
+
+        .court-boundary-left {
+            left: 5%;
+            top: 10%;
+            width: 3px;
+            height: 80%;
+        }
+
+        .court-boundary-right {
+            right: 5%;
+            top: 10%;
+            width: 3px;
+            height: 80%;
+        }
+
+        
+        .hoop-left {
+            position: absolute;
+            left: 8%;
+            top: 45%;
+            width: 40px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            border-bottom: none;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .hoop-left::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .hoop-right {
+            position: absolute;
+            right: 8%;
+            top: 45%;
+            width: 40px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            border-bottom: none;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .hoop-right::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes courtPulse {
+            0%, 100% { 
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.2;
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.05);
+                opacity: 0.4;
+            }
+        }
+
+        .login-container, .signup-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 
+                0 8px 32px 0 rgba(31, 38, 135, 0.37),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            width: 100%;
+            position: absolute;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateX(100px);
+        }
+
+        .login-container.active, .signup-container.active {
+            opacity: 1;
+            transform: translateX(0);
+            position: relative;
+        }
+
+        .signup-container {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .basketball-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .signup-container .basketball-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .login-title {
+            text-align: center;
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'Broadway', 'Impact', 'Arial Black', sans-serif;
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffaa00, #ff6b35);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: championGlow 3s ease-in-out infinite, championPulse 2s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(231, 125, 86, 0.8), 0 0 60px rgba(255, 107, 53, 0.6);
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .login-title::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, rgba(255, 107, 53, 0.3), rgba(247, 147, 30, 0.3));
+            border-radius: 10px;
+            z-index: -1;
+            filter: blur(10px);
+            animation: championAura 4s ease-in-out infinite;
+        }
+
+        @keyframes championGlow {
+            0%, 100% { 
+                background-position: 0% 50%;
+                filter: brightness(1) saturate(1);
+            }
+            25% { 
+                background-position: 100% 50%;
+                filter: brightness(1.2) saturate(1.3);
+            }
+            50% { 
+                background-position: 200% 50%;
+                filter: brightness(1.4) saturate(1.5);
+            }
+            75% { 
+                background-position: 300% 50%;
+                filter: brightness(1.2) saturate(1.3);
+            }
+        }
+
+        @keyframes championPulse {
+            0%, 100% { 
+                transform: scale(1);
+            }
+            50% { 
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes championAura {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.6;
+                transform: scale(1.1);
+            }
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .signup-container .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 0 transparent;
+        }
+
+        .form-group label.bright {
+            color: #ff6b35;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.8), 0 0 20px rgba(255, 107, 53, 0.6), 0 0 30px rgba(255, 107, 53, 0.4);
+            transform: scale(1.05);
+        }
+
+        .signup-container .form-group label.bright {
+            color: #e67b41;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.8), 0 0 20px rgba(139, 92, 246, 0.6), 0 0 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-container input {
+            padding-right: 50px;
+        }
+
+        .show-password-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: all 0.3s ease;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .show-password-btn:hover {
+            color: #ff6b35;
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .show-password-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: rgba(255, 107, 53, 0.6);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2), 0 0 20px rgba(255, 107, 53, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .login-btn, .signup-btn {
+            width: 100%;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+        }
+
+        .signup-btn {
+            background: linear-gradient(135deg, #8b5cf6, #a855f7);
+        }
+
+        .login-btn::before, .signup-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .login-btn:hover::before, .signup-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .login-btn:active, .signup-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .signup-title {
+            text-align: center;
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .signup-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .signup-icon {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .bottom-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .signup-link, .forgot-link, .login-link {
+            font-size: 14px;
+        }
+
+        .signup-link span, .login-link span {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .signup-link a, .forgot-link a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a {
+            color: #8b5cf6;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .signup-link a:hover, .forgot-link a:hover {
+            color: #000000;
+            text-decoration: underline;
+        }
+
+        .login-link a:hover {
+            color: #a855f7;
+            text-decoration: underline;
+        }
+
+
+
+
+        @media (max-width: 1024px) {
+            body {
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .left-section {
+                padding: 40px;
+                text-align: center;
+                align-items: center;
+            }
+
+            .welcome-back-title {
+                font-size: 3rem;
+            }
+
+            .form-container {
+                margin: 20px;
+                width: 90%;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .left-section {
+                padding: 20px;
+            }
+
+            .welcome-back-title {
+                font-size: 2.5rem;
+            }
+
+            .jordan-quote {
+                font-size: 1rem;
+            }
+
+            .login-container, .signup-container {
+                padding: 30px 25px;
+            }
+            
+            .login-title, .signup-title {
+                font-size: 24px;
+            }
+
+            .bottom-links {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+
+     
+        .success-animation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(212, 124, 42, 0.95);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 1000;
+            opacity: 0;
+            animation: successPop 3s ease-in-out;
+        }
+
+    
+        .error-animation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(231, 76, 60, 0.95);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 1000;
+            opacity: 0;
+            animation: errorShake 3s ease-in-out;
+        }
+
+        @keyframes successPop {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @keyframes errorShake {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            10% { opacity: 1; transform: translate(-45%, -50%) scale(1.1); }
+            20% { transform: translate(-55%, -50%) scale(1.1); }
+            30% { transform: translate(-45%, -50%) scale(1.1); }
+            40% { transform: translate(-50%, -50%) scale(1); }
+            80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .welcome-word {
+            display: inline-block;
+            background: linear-gradient(45deg, #8b5cf6, #a855f7, #c084fc, #e879f9);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: welcomeWave 2s ease-in-out infinite, gradientShift 3s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+            border: 3px solid rgba(139, 92, 246, 0.6);
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin: 2px;
+            font-family: 'Courier New', 'Monaco', 'Lucida Console', monospace;
+            font-weight: bold;
+            box-shadow: 
+                0 0 15px rgba(139, 92, 246, 0.4),
+                inset 0 0 10px rgba(139, 92, 246, 0.2);
+            backdrop-filter: blur(5px);
+            background-color: rgba(139, 92, 246, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .basketball-o {
+            position: relative;
+            background: #ff6b35 !important;
+            -webkit-background-clip: initial !important;
+            background-clip: initial !important;
+            -webkit-text-fill-color: #ff6b35 !important;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 2px;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.6);
+            animation: basketballBounce 2s ease-in-out infinite, basketballSpin 4s linear infinite;
+        }
+
+        .basketball-o::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 26px;
+            background: #2c3e50;
+            border-radius: 1px;
+        }
+
+        .basketball-o::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 2px;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 2px;
+            background: #2c3e50;
+            border-radius: 1px;
+        }
+
+        @keyframes basketballBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-8px) scale(1.1); }
+            60% { transform: translateY(-4px) scale(1.05); }
+        }
+
+        @keyframes basketballSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .welcome-word:nth-child(1) { animation-delay: 0s; }
+        .welcome-word:nth-child(2) { animation-delay: 0.1s; }
+        .welcome-word:nth-child(3) { animation-delay: 0.2s; }
+        .welcome-word:nth-child(4) { animation-delay: 0.3s; }
+        .welcome-word:nth-child(5) { animation-delay: 0.4s; }
+        .welcome-word:nth-child(6) { animation-delay: 0.5s; }
+        .welcome-word:nth-child(7) { animation-delay: 0.6s; }
+        .welcome-word:nth-child(8) { animation-delay: 0.7s; }
+
+        @keyframes welcomeWave {
+            0%, 60%, 100% { 
+                transform: translateY(0) scale(1); 
+            }
+            30% { 
+                transform: translateY(-10px) scale(1.2); 
+            }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="left-section">
+        <h1 class="welcome-back-title">WELCOME<br>BACK!</h1>
+        <div class="jordan-quote">
+            "If you run into a wall, don't turn around and give up. Figure out how to climb it, go through it, or work around it"
+            <div class="quote-author">– Michael Jordan</div>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <!-- Login Form -->
+        <div class="login-container active" id="loginContainer">
+            <!-- Molten Basketball SVG Icon -->
+            <svg class="basketball-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Molten basketball gradient with realistic shading -->
+                    <radialGradient id="moltenGradient" cx="0.25" cy="0.25" r="0.9">
+                        <stop offset="0%" style="stop-color:#ffaa44;stop-opacity:1" />
+                        <stop offset="15%" style="stop-color:#ff8833;stop-opacity:1" />
+                        <stop offset="40%" style="stop-color:#ff6622;stop-opacity:1" />
+                        <stop offset="70%" style="stop-color:#dd4411;stop-opacity:1" />
+                        <stop offset="90%" style="stop-color:#bb2200;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#991100;stop-opacity:1" />
+                    </radialGradient>
+                    
+                    <!-- Molten texture pattern -->
+                    <pattern id="moltenTexture" patternUnits="userSpaceOnUse" width="8" height="8">
+                        <circle cx="4" cy="4" r="1.5" fill="rgba(255,200,100,0.3)"/>
+                        <circle cx="1" cy="1" r="0.8" fill="rgba(255,150,50,0.2)"/>
+                        <circle cx="7" cy="7" r="0.6" fill="rgba(255,180,80,0.25)"/>
+                    </pattern>
+                    
+                    <!-- Enhanced shadow and glow -->
+                    <filter id="moltenEffect" x="-100%" y="-100%" width="300%" height="300%">
+                        <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                        <feMerge> 
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                        <feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="rgba(0,0,0,0.4)"/>
+                    </filter>
+                    
+                    <!-- Animated glow effect -->
+                    <filter id="moltenGlow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge> 
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                
+                <!-- Outer glow ring -->
+                <circle cx="50" cy="50" r="48" fill="none" stroke="rgba(255,107,53,0.4)" stroke-width="2" opacity="0.6">
+                    <animate attributeName="r" values="48;52;48" dur="2s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                
+                <!-- Main basketball body -->
+                <circle cx="50" cy="50" r="42" fill="url(#moltenGradient)" filter="url(#moltenEffect)"/>
+                
+                <!-- Molten texture overlay -->
+                <circle cx="50" cy="50" r="42" fill="url(#moltenTexture)" opacity="0.6"/>
+                
+                <!-- Basketball seam lines with molten effect -->
+                <path d="M 12 50 Q 50 20 88 50" stroke="#331100" stroke-width="2.8" fill="none" stroke-linecap="round" opacity="0.8"/>
+                <path d="M 12 50 Q 50 80 88 50" stroke="#331100" stroke-width="2.8" fill="none" stroke-linecap="round" opacity="0.8"/>
+                <line x1="50" y1="8" x2="50" y2="92" stroke="#331100" stroke-width="2.8" stroke-linecap="round" opacity="0.8"/>
+                
+                <!-- Highlight seam lines -->
+                <path d="M 15 50 Q 50 25 85 50" stroke="rgba(255,200,100,0.6)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M 15 50 Q 50 75 85 50" stroke="rgba(255,200,100,0.6)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <line x1="50" y1="12" x2="50" y2="88" stroke="rgba(255,200,100,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+                
+                <!-- Molten brand logo area -->
+                <ellipse cx="35" cy="35" rx="8" ry="4" fill="rgba(0,0,0,0.3)" opacity="0.7"/>
+                <text x="35" y="37" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="rgba(255,255,255,0.8)" text-anchor="middle">MOL</text>
+                
+                <!-- Hot spots for molten effect -->
+                <circle cx="30" cy="30" r="3" fill="rgba(255,255,100,0.4)" opacity="0.8">
+                    <animate attributeName="opacity" values="0.8;0.3;0.8" dur="1.5s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="65" cy="40" r="2" fill="rgba(255,200,50,0.5)" opacity="0.6">
+                    <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2.2s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="45" cy="70" r="2.5" fill="rgba(255,150,30,0.4)" opacity="0.7">
+                    <animate attributeName="opacity" values="0.7;0.3;0.7" dur="1.8s" repeatCount="indefinite"/>
+                </circle>
+                
+              
+                <circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.3)" opacity="0.5"/>
+            </svg>
+
+            <h1 class="login-title">HOME OF THE CHAMPION</h1>
+            <p class="login-subtitle">court vision</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-container">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        <button type="button" class="show-password-btn" onclick="togglePassword('password')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path class="eye-icon" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <circle class="eye-circle" cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    LOGIN
+                </button>
+            </form>
+
+            <div class="bottom-links">
+                <div class="forgot-link">
+                    <a href="#" onclick="showForgotMessage()">Forgot your password?</a>
+                </div>
+                <div class="signup-link">
+                    <span>New user? </span><a href="#" onclick="showSignup()">Signup</a>
+                </div>
+            </div>
+
+
+        </div>
+
+       
+        <div class="signup-container" id="signupContainer">
+        
+             <h1 class="login-title">REGISTER</h1>
+
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newUsername">Username</label>
+                    <input type="text" id="newUsername" name="newUsername" placeholder="Choose a username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">Password</label>
+                    <div class="password-container">
+                        <input type="password" id="newPassword" name="newPassword" placeholder="Create a password" required>
+                        <button type="button" class="show-password-btn" onclick="togglePassword('newPassword')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path class="eye-icon" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <circle class="eye-circle" cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+
+
+                <button type="submit" class="signup-btn">
+                    SIGNUP
+                </button>
+            </form>
+
+            <div class="bottom-links">
+                <div class="login-link">
+                    <span>Already have an account? </span><a href="#" onclick="showLogin()">Login</a>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <script>
+        // Handle login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+           
+                showSuccessMessage(`Welcome to the court, ${username}! 🏀`);
+                
+                
+                setTimeout(() => {
+                    this.reset();
+                }, 3000);
+            }
+        });
+
+    
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const newUsername = document.getElementById('newUsername').value;
+            const newPassword = document.getElementById('newPassword').value;
+            
+         
+            if (newPassword.length < 6) {
+                showErrorMessage('Password must be at least 6 characters long!');
+                return;
+            }
+            
+            if (fullname && email && newUsername && newPassword) {
+             
+                showSuccessMessage(`Welcome to the team, ${fullname}! Account created successfully! 🏀`);
+                
+               
+                setTimeout(() => {
+                    this.reset();
+                    showLogin();
+                }, 3000);
+            }
+        });
+
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-animation';
+            successDiv.textContent = message;
+            document.body.appendChild(successDiv);
+            
+           
+            setTimeout(() => {
+                document.body.removeChild(successDiv);
+            }, 3000);
+        }
+
+     
+        function showErrorMessage(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-animation';
+            errorDiv.textContent = message;
+            document.body.appendChild(errorDiv);
+            
+            setTimeout(() => {
+                document.body.removeChild(errorDiv);
+            }, 3000);
+        }
+
+        function showForgotMessage() {
+            showSuccessMessage('Contact your team coach for assistance! 🏀');
+        }
+
+        
+        function showSignup() {
+            const loginContainer = document.getElementById('loginContainer');
+            const signupContainer = document.getElementById('signupContainer');
+            
+            loginContainer.classList.remove('active');
+            signupContainer.classList.add('active');
+        }
+
+        function showLogin() {
+            const loginContainer = document.getElementById('loginContainer');
+            const signupContainer = document.getElementById('signupContainer');
+            
+            signupContainer.classList.remove('active');
+            loginContainer.classList.add('active');
+        }
+
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+                
+       
+                let label;
+                if (this.parentElement.classList.contains('password-container')) {
+                    
+                    label = this.parentElement.parentElement.querySelector('label');
+                } else {
+                 
+                    label = this.parentElement.querySelector('label');
+                }
+                
+                if (label) {
+                    label.classList.add('bright');
+                }
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+                
+
+                let label;
+                if (this.parentElement.classList.contains('password-container')) {
+                  
+                    label = this.parentElement.parentElement.querySelector('label');
+                } else {
+                
+                    label = this.parentElement.querySelector('label');
+                }
+                
+                if (label) {
+                    label.classList.remove('bright');
+                }
+            });
+        });
+
+        
+        document.querySelector('.basketball-icon').addEventListener('click', function() {
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = 'bounce 0.6s ease-in-out';
+            }, 10);
+        });
+
+        function togglePassword(inputId) {
+            const passwordInput = document.getElementById(inputId);
+            const button = passwordInput.nextElementSibling;
+            const eyeIcon = button.querySelector('.eye-icon');
+            const eyeCircle = button.querySelector('.eye-circle');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+            
+                eyeIcon.setAttribute('d', 'M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24');
+                eyeCircle.style.display = 'none';
+         
+                if (!button.querySelector('.strike-line')) {
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('class', 'strike-line');
+                    line.setAttribute('x1', '1');
+                    line.setAttribute('y1', '1');
+                    line.setAttribute('x2', '23');
+                    line.setAttribute('y2', '23');
+                    line.setAttribute('stroke', 'currentColor');
+                    line.setAttribute('stroke-width', '2');
+                    button.querySelector('svg').appendChild(line);
+                }
+            } else {
+                passwordInput.type = 'password';
+            
+                eyeIcon.setAttribute('d', 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z');
+                eyeCircle.style.display = 'block';
+        
+                const strikeLine = button.querySelector('.strike-line');
+                if (strikeLine) {
+                    strikeLine.remove();
+                }
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'978d05b106f7a9ac',t:'MTc1NjgxNjI2NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
